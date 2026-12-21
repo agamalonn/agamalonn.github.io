@@ -35,6 +35,7 @@ Screens and clips live in `assets/fenncie`. They use sample data, except the own
 - Self hosted fonts (Instrument Serif, Geist, Geist Mono) in `assets/fonts`
 - Scroll reveals, a word by word statement, parallax, project previews on hover and animated product mockups, all respecting `prefers-reduced-motion`
 - A Fenncie case study with real product screens, a draggable gallery with a lightbox, and clips that only play while on screen
+- A share image (`assets/og.jpg`) with Fenncie, Person structured data, a sitemap, `robots.txt` and a matching `404.html`
 - No build step, hosted on GitHub Pages
 
 To preview locally, open `index.html` in a browser.
