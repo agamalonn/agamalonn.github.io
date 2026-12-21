@@ -4,6 +4,12 @@ Personal site of **Agam Alon**, a Computer Science and Mathematics student at Te
 
 Live at [agamalonn.github.io](https://agamalonn.github.io/)
 
+## Flagship: Fenncie
+
+**[Fenncie](https://fenncie.app)** (co-founder, product and engineering): a Hebrew first, multi tenant platform for appointment businesses. Each business gets its own booking site, and the owner gets one app for the calendar, clients, payments and WhatsApp reminders. Built with Next.js 16, React 19, TypeScript, Supabase (PostgreSQL with row level security), Tailwind CSS 4 and Vercel. Highlights: database level protection against double booking, an append only money ledger, an availability engine, an outbox for WhatsApp automations and an installable PWA.
+
+Screens and clips live in `assets/fenncie`. They use sample data, except the owner app screenshot, which comes from a real tutoring business with client names blurred.
+
 ## Featured work
 
 - **ExamDNA** (private): reads a Logic exam question and returns its structured DNA (topic, skill, question family, answer type, difficulty), validated against a course vocabulary and scored against a hand labeled gold set.
@@ -28,6 +34,7 @@ Live at [agamalonn.github.io](https://agamalonn.github.io/)
 - One `index.html` with hand written HTML, CSS and vanilla JavaScript
 - Self hosted fonts (Instrument Serif, Geist, Geist Mono) in `assets/fonts`
 - Scroll reveals, a word by word statement, parallax, project previews on hover and animated product mockups, all respecting `prefers-reduced-motion`
+- A Fenncie case study with real product screens, a draggable gallery with a lightbox, and clips that only play while on screen
 - No build step, hosted on GitHub Pages
 
 To preview locally, open `index.html` in a browser.
