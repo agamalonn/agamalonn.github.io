@@ -96,16 +96,25 @@ ul,ol{list-style:none}
 /* hero */
 .hero{min-height:100vh;min-height:100svh;padding:clamp(100px,13vh,140px) 0 34px;display:flex;flex-direction:column}
 .hero > .wrap{flex:1;display:flex;flex-direction:column;width:100%}
-.hero-grid{flex:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr);grid-template-areas:"name photo" "intro photo";column-gap:clamp(32px,6vw,110px);align-items:end}
+.hero-grid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"name name" ". intro";column-gap:clamp(32px,6vw,110px);align-content:end}
 .hero-name{grid-area:name}
 .hero-intro{grid-area:intro;align-self:start}
 .kicker{display:inline-flex;align-items:center;gap:12px;color:var(--ink-2)}
 .kicker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--wine)}
-.name{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:clamp(80px,12.2vw,200px);line-height:.86;letter-spacing:-.04em;margin:20px 0 26px}
+.name{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:clamp(80px,14.2vw,232px);line-height:.86;letter-spacing:-.04em;margin:20px 0 26px}
 .name .ln{display:block;overflow:hidden;padding:0 .06em .2em 0;margin-bottom:-.2em}
 .name .ln > span{display:inline-block;animation:rise 1.4s var(--ease) both}
 .name .ln.two{padding-left:.62em;font-style:italic}
 .name .ln.two > span{animation-delay:.12s}
+.name .ln.one{display:flex;align-items:center;gap:.16em;overflow:visible;padding:0;margin:0}
+.name .ln.one .m{display:block;overflow:hidden;padding:0 .06em .2em 0;margin-bottom:-.2em}
+.name .ln.one .m > span{display:inline-block;animation:rise 1.4s var(--ease) both}
+.avatar{position:relative;flex:none;width:.74em;height:.74em;margin-top:-.08em;display:block;animation:pop 1.1s .5s var(--ease) both}
+.avatar .av{position:absolute;inset:.1em;border-radius:50%;overflow:hidden;background:#2B241D;box-shadow:0 0 0 .02em var(--paper),0 0 0 .028em rgba(122,34,51,.35),0 .1em .2em -.08em rgba(26,23,20,.45);transition:transform .7s var(--ease)}
+.avatar picture,.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.avatar .ring{position:absolute;inset:-.03em;width:calc(100% + .06em);height:calc(100% + .06em);animation:spin 26s linear infinite;pointer-events:none}
+.avatar text{font-family:var(--mono);font-style:normal;font-size:8.2px;letter-spacing:.06em;text-transform:uppercase;fill:var(--ink-2)}
+.avatar:hover .av{transform:scale(1.05)}
 @keyframes rise{from{transform:translateY(112%)}to{transform:none}}
 .intro{font-size:clamp(17.5px,1.42vw,20.5px);line-height:1.55;max-width:31em}
 .intro strong{font-weight:500;color:var(--ink)}
@@ -464,6 +473,19 @@ ul,ol{list-style:none}
 .fx-stats b i{font-style:italic;color:var(--fx-rose)}
 .fx-stats span{display:block;margin-top:10px;font-size:14px;line-height:1.45;color:var(--fx-muted);max-width:16em}
 
+.fx-caps{margin-top:clamp(70px,9vw,120px)}
+.fx-caps-h .mono{color:var(--fx-rose)}
+.fx-caps-h h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.2vw,60px);line-height:1;letter-spacing:-.02em;color:var(--fx-ink);margin:12px 0 34px;max-width:16em}
+.fx-caps-h h3 em{font-style:italic;color:var(--fx-rose)}
+.fx-caps ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fx-caps li{background:#fff;border:1px solid var(--fx-line);border-radius:14px;padding:24px 22px 26px;box-shadow:0 24px 50px -40px rgba(120,40,72,.5);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.fx-caps li:hover{transform:translateY(-4px);box-shadow:0 34px 60px -38px rgba(120,40,72,.55)}
+.fx-cap-ic{width:40px;height:40px;border-radius:11px;background:#F6E2E8;color:var(--fx-rose);display:grid;place-items:center;margin-bottom:18px}
+.fx-cap-ic svg{width:20px;height:20px}
+.fx-caps h4{font-weight:500;font-size:17px;letter-spacing:-.01em;color:var(--fx-ink);margin-bottom:8px}
+.fx-caps p{font-size:14.5px;line-height:1.58;color:#57414A}
+@media (max-width:1000px){.fx-caps ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.fx-caps ul{grid-template-columns:minmax(0,1fr)}}
 .fx-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:clamp(70px,9vw,120px)}
 .fx-story h3{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(26px,2.3vw,34px);line-height:1.1;color:var(--fx-ink);margin:12px 0 14px}
 .fx-story .mono{color:var(--fx-copper)}
@@ -663,10 +685,11 @@ ul,ol{list-style:none}
   .nav,.status{display:none}
   .menu-btn{display:block}
   .hero{padding-top:96px}
-  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "photo" "intro"}
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "intro"}
   .name{margin:18px 0 26px}
-  .portrait{justify-self:start;max-width:440px;margin-bottom:34px}
-  .badge{left:auto;right:12px;bottom:56px;width:100px;height:100px}
+  .avatar{width:.86em;height:.86em}
+  .avatar .ring{display:none}
+  .avatar .av{inset:.04em}
   .facts{grid-template-columns:minmax(0,1fr);gap:14px}
   .cue{display:none}
   .sec-head{grid-template-columns:minmax(0,1fr);gap:22px}
@@ -759,7 +782,7 @@ ul,ol{list-style:none}
     <div class="hero-grid">
       <div class="hero-name">
         <span class="kicker mono fade">Software developer in Tel Aviv</span>
-        <h1 class="name" aria-label="Agam Alon"><span class="ln"><span>Agam</span></span><span class="ln two"><span>Alon</span></span></h1>
+        <h1 class="name" aria-label="Agam Alon"><span class="ln one"><span class="m"><span>Agam</span></span><a href="#contact" class="avatar" aria-label="Open to work. Get in touch"><svg class="ring" viewBox="0 0 110 110" aria-hidden="true"><defs><path id="circ" d="M55,55 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ" textLength="286" lengthAdjust="spacing">Open to work · Student roles · Internships ·</textPath></text></svg><span class="av"><picture><source srcset="assets/agam-round.webp" type="image/webp"><img src="assets/agam-round.jpg" alt="Agam Alon, smiling" width="480" height="480" fetchpriority="high"></picture></span></a></span><span class="ln two"><span>Alon</span></span></h1>
       </div>
       <div class="hero-intro fade" style="animation-delay:.35s">
         <p class="intro">I study Computer Science and Mathematics at Tel Aviv University and build things on the side: <strong>AI products, full stack web apps, security tools</strong> and automations for small businesses. I like projects that start as a small, annoying problem and end up as something people actually use.</p>
@@ -769,14 +792,6 @@ ul,ol{list-style:none}
           <a href="#contact" class="link">Say hello <svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
-      <figure class="portrait">
-        <div class="ph"><div class="par" data-speed="-0.07"><picture><source srcset="assets/agam.webp" type="image/webp"><img src="assets/agam.jpg" alt="Portrait of Agam Alon smiling, at a restaurant at night with palm trees and string lights behind her" width="1040" height="1300" fetchpriority="high"></picture></div></div>
-        <figcaption class="ph-cap mono"><span>Hi, that's me</span><span>Off duty</span></figcaption>
-        <a href="#contact" class="badge" aria-label="Open to work. Get in touch">
-          <svg class="ring" viewBox="0 0 110 110" aria-hidden="true"><defs><path id="circ" d="M55,55 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#circ" textLength="274" lengthAdjust="spacing">Open to work · Student roles · Internships ·</textPath></text></svg>
-          <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-      </figure>
     </div>
     <div class="facts fade" style="animation-delay:.55s">
       <div class="fact"><span class="mono">Studying</span><p>B.Sc. Computer Science and Mathematics, Tel Aviv University</p></div>
@@ -801,7 +816,7 @@ ul,ol{list-style:none}
         <span class="sec-num mono" data-r>01 · Flagship, now building</span>
         <div class="fx-brand" data-r><img src="assets/fenncie/emblem.webp" alt="" width="232" height="256"><span>FENNCIE</span></div>
         <h2 id="fx-title" data-r>Calm order for <em>appointment businesses.</em></h2>
-        <p class="fx-lede" data-r style="--d:.1s">Fenncie is a Hebrew first platform for beauty clinics, barbers, tutors and anyone else who works by appointment. Every business gets <strong>its own booking site</strong>, and the owner gets <strong>one app for the calendar, clients, payments and reminders</strong>. Clients only ever see hours that are truly free, and the owner approves each request with a tap.</p>
+        <p class="fx-lede" data-r style="--d:.1s">Fenncie is a Hebrew first platform for beauty clinics, barbers, tutors and anyone else who works by appointment. Every business gets <strong>its own booking site</strong>, and the owner gets <strong>one app for the calendar, clients, payments and reminders</strong>. Clients only ever see hours that are truly free, and the owner approves each request with a tap. Around it: <strong>an installable app with push notifications</strong>, sync with <strong>Google Calendar and Apple Calendar</strong>, and <strong>automatic WhatsApp messages</strong>.</p>
       </div>
       <div data-r style="--d:.15s">
         <dl class="fx-meta">
@@ -823,7 +838,7 @@ ul,ol{list-style:none}
       <figure class="fx-ph r"><div class="fx-par" data-speed="0.09"><div class="fx-dev"><img src="assets/fenncie/site-moments.webp" alt="A section of the Fenncie website showing how clients pick only free hours and send a booking request" width="900" height="1829" loading="lazy"></div></div><figcaption>Moments from the site</figcaption></figure>
       <div class="fx-chip c1" aria-hidden="true"><small>Booking</small><b>Only truly free hours.</b> Requests wait for the owner's approval.</div>
       <div class="fx-chip c2" aria-hidden="true"><small>Today</small><b>Appointments, income, next client.</b> The whole day on one screen.</div>
-      <div class="fx-chip c3" aria-hidden="true"><small>WhatsApp</small><b>Reminders in one tap,</b> sent from the appointment card.</div>
+      <div class="fx-chip c3" aria-hidden="true"><small>WhatsApp</small><b>Automatic messages,</b> confirmations and reminders in the owner's own words.</div>
     </div>
 
     <div class="fx-stats" data-r>
@@ -831,6 +846,16 @@ ul,ol{list-style:none}
       <div><b>4,500<i>+</i></b><span>automated tests: unit, database and end to end</span></div>
       <div><b>86</b><span>merged pull requests, each one through CI</span></div>
       <div><b>RTL</b><span>Hebrew first, on phones and desktop alike</span></div>
+
+    </div>
+    <div class="fx-caps">
+      <div class="fx-caps-h" data-r><span class="mono">The platform</span><h3>Not a booking widget. <em>A whole platform.</em></h3></div>
+      <ul>
+        <li data-r><span class="fx-cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h5"/></svg></span><h4>Booking sites in many styles</h4><p>Each business picks a style for its own site, Classic, Pnina, Atelier and more, with a live phone and desktop preview before saving.</p></li>
+        <li data-r style="--d:.06s"><span class="fx-cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><h4>An app with notifications</h4><p>The owner app installs on the phone like a native app and sends push notifications when a request or a change comes in.</p></li>
+        <li data-r style="--d:.12s"><span class="fx-cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><h4>Google and Apple Calendar</h4><p>Appointments appear in Google Calendar, personal events there block hours on the site, and an Apple Calendar feed keeps the iPhone calendar in sync.</p></li>
+        <li data-r style="--d:.18s"><span class="fx-cap-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg></span><h4>Automatic WhatsApp</h4><p>Confirmations, reminders and waitlist offers go out on WhatsApp automatically, written in the owner's own words, behind a safety switch.</p></li>
+      </ul>
     </div>
 
     <div class="fx-story">
@@ -868,17 +893,18 @@ ul,ol{list-style:none}
     </div>
     <div class="fx-gal-wrap" data-r>
       <div class="fx-gal">
-        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/dashboard.webp" data-cursor="Enlarge"><img src="assets/fenncie/dashboard.webp" alt="Owner dashboard on desktop: today's appointments, requests waiting for approval, debts and credits, and the side navigation" width="1440" height="836" loading="lazy"></button><figcaption><b>01</b>Owner dashboard, desktop</figcaption></figure>
-        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/booking-phone.webp" data-cursor="Enlarge"><img src="assets/fenncie/booking-phone.webp" alt="Booking on a phone: the earliest free slot highlighted, a row of dates and a grid of free times" width="780" height="1688" loading="lazy"></button><figcaption><b>02</b>Picking a free time</figcaption></figure>
-        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/client-site.webp" data-cursor="Enlarge"><img src="assets/fenncie/client-site.webp" alt="A sample clinic's booking site on desktop with a large Hebrew headline, a book now button and quick facts" width="1440" height="900" loading="lazy"></button><figcaption><b>03</b>A business site</figcaption></figure>
-        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/site-clips.webp" data-cursor="Enlarge"><img src="assets/fenncie/site-clips.webp" alt="The fenncie.app clips section on a phone with two product videos" width="900" height="1829" loading="lazy"></button><figcaption><b>04</b>fenncie.app on a phone</figcaption></figure>
-        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/theme-masculine.webp" data-cursor="Enlarge"><img src="assets/fenncie/theme-masculine.webp" alt="The same business site in the masculine theme: navy and gold with a centered headline" width="1440" height="900" loading="lazy"></button><figcaption><b>05</b>Same site, masculine theme</figcaption></figure>
+        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/site-yoga.webp" data-cursor="Enlarge"><img src="assets/fenncie/site-yoga.webp" alt="A business's booking site on a phone in one of the styles: a full bleed photo, open now, and a book an appointment button. The owner's photo and name are blurred" width="900" height="1627" loading="lazy"></button><figcaption><b>01</b>A business site, one of the styles</figcaption></figure>
+        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/site-yoga-prices.webp" data-cursor="Enlarge"><img src="assets/fenncie/site-yoga-prices.webp" alt="Services and prices on the same business site, and how booking works in three steps" width="900" height="1710" loading="lazy"></button><figcaption><b>02</b>Services, prices and how to book</figcaption></figure>
+        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/app-site-styles.webp" data-cursor="Enlarge"><img src="assets/fenncie/app-site-styles.webp" alt="The owner app: choosing the site style, Classic, Pnina or Atelier, with a live phone and desktop preview" width="900" height="1827" loading="lazy"></button><figcaption><b>03</b>Choosing the site style</figcaption></figure>
+        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/app-integrations.webp" data-cursor="Enlarge"><img src="assets/fenncie/app-integrations.webp" alt="The owner app integrations screen: Google Calendar connected, last synced today, with an option to copy appointments to Google" width="900" height="1827" loading="lazy"></button><figcaption><b>04</b>Google Calendar, connected</figcaption></figure>
+        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/dashboard.webp" data-cursor="Enlarge"><img src="assets/fenncie/dashboard.webp" alt="Owner dashboard on desktop: today's appointments, requests waiting for approval, debts and credits, and the side navigation" width="1440" height="836" loading="lazy"></button><figcaption><b>05</b>Owner dashboard, desktop</figcaption></figure>
         <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/admin-menu-phone.webp" data-cursor="Enlarge"><img src="assets/fenncie/admin-menu-phone.webp" alt="The owner app menu on a phone: today, calendar, appointments, clients, inquiries, money, services, forms and settings" width="780" height="1500" loading="lazy"></button><figcaption><b>06</b>Owner app menu</figcaption></figure>
+        <figure class="fx-shot"><button type="button" data-lb="assets/fenncie/site-clips.webp" data-cursor="Enlarge"><img src="assets/fenncie/site-clips.webp" alt="The fenncie.app clips section on a phone with two product videos" width="900" height="1829" loading="lazy"></button><figcaption><b>07</b>fenncie.app on a phone</figcaption></figure>
       </div>
     </div>
 
     <div class="fx-stack" data-r><span class="mono">Built with</span><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL and RLS</span><span>Tailwind CSS 4</span><span>Vercel</span><span>WhatsApp API</span><span>Vitest</span><span>Playwright</span></div>
-    <p class="fx-note" data-r>The clips and most screens use sample data. The owner app screenshot is from my own tutoring business, with client names and income blurred.</p>
+    <p class="fx-note" data-r>The clips and the desktop dashboard use sample data. The owner app screens are from my own tutoring business, with client names, income and my email blurred, and the business site example has its owner's photo and name blurred.</p>
     <a class="fx-more" href="fenncie/" data-r data-cursor="Read">
       <span class="mono">The full case study</span>
       <span class="fx-more-t">What I built, <em>what broke</em> and what's next.</span>

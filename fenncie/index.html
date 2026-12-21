@@ -130,6 +130,13 @@ ul,ol{list-style:none}
 .cols h4{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(24px,2vw,30px);line-height:1.12;color:var(--ink);margin:10px 0 12px}
 .cols p{font-size:15.5px}
 
+.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.caps button{display:block;width:100%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(120,40,72,.55);cursor:zoom-in;transition:transform .6s var(--ease)}
+.caps button:hover{transform:translateY(-4px)}
+.caps img{width:100%;aspect-ratio:9/15;object-fit:cover;object-position:top}
+.caps h4{font-weight:500;font-size:16px;color:var(--ink);margin:16px 0 5px}
+.caps p{font-size:14px;line-height:1.55}
+@media (max-width:1100px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* features */
 .feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:44px}
 .fe{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 24px 26px;transition:transform .6s var(--ease),box-shadow .6s var(--ease),border-color .4s}
@@ -275,7 +282,7 @@ details.tbl td:last-child,details.tbl th:last-child{text-align:right}
 .shot button{display:block;width:100%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(42,26,32,.08),0 30px 60px -36px rgba(120,40,72,.5);cursor:zoom-in;transition:transform .6s var(--ease)}
 .shot button:hover{transform:translateY(-5px)}
 .shot img{width:100%;aspect-ratio:var(--ar);object-fit:cover;object-position:top}
-.shot.w{grid-column:span 3}.shot.n{grid-column:span 2}
+.shot.w{grid-column:span 3}.shot.n{grid-column:span 2}.shot.f{grid-column:span 6}
 .shot figcaption{font-size:13.5px;color:var(--fx-muted);margin-top:10px}
 .lb{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:rgba(14,9,11,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s}
 .lb.open{opacity:1;visibility:visible;transition:opacity .4s var(--ease)}
@@ -366,7 +373,7 @@ details.tbl td:last-child,details.tbl th:last-child{text-align:right}
     <div class="brand"><img src="../assets/fenncie/emblem.webp" alt="" width="232" height="256"><span>FENNCIE</span></div>
     <h1>Building a calm <em>operating system</em> for appointment businesses.</h1>
     <div class="hero-grid">
-      <p class="lede">Fenncie is a Hebrew first, multi tenant platform for beauty clinics, barbers, tutors and anyone who works by appointment. <strong>Every business gets its own booking site, and the owner gets one app</strong> for the calendar, clients, money and WhatsApp messages. I co-founded it and build most of it, from the database rules to the last pixel. This page is the long version: what it does, how it's built, what broke along the way and what comes next.</p>
+      <p class="lede">Fenncie is a Hebrew first, multi tenant platform for beauty clinics, barbers, tutors and anyone who works by appointment. <strong>Every business gets its own booking site, and the owner gets one app</strong> for the calendar, clients, money and WhatsApp messages. Around it sit an installable app with push notifications, sync with Google Calendar and Apple Calendar, and automatic WhatsApp messages. I co-founded it and build most of it, from the database rules to the last pixel. This page is the long version: what it does, how it's built, what broke along the way and what comes next.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Co-founder, product and engineering</dd></div>
         <div><dt>Timeline</dt><dd>October 2026 to now</dd></div>
@@ -422,6 +429,13 @@ details.tbl td:last-child,details.tbl th:last-child{text-align:right}
         <div data-r><span class="mono">For the client</span><h4>Only hours that are truly free.</h4><p>Each business has its own branded site. A client picks a service, sees only real free times, and sends a request in under a minute. No sign up, no app to install, and later a "my appointments" page protected by a one time code.</p></div>
         <div data-r style="--d:.08s"><span class="mono">For the owner</span><h4>The whole day on one screen.</h4><p>An app that installs on the phone, with a today view, a calendar with approvals, blocks and buffers, client cards with debts and credits, payments, punch cards, group classes, a waitlist and WhatsApp messages written in her own words.</p></div>
       </div>
+      <h3 data-r>One platform, <em>four surfaces</em></h3>
+      <ul class="caps">
+        <li data-r><button type="button" data-lb="../assets/fenncie/site-yoga.webp"><img src="../assets/fenncie/site-yoga.webp" alt="A business's booking site on a phone in one of the styles, with the owner's photo and name blurred" width="900" height="1627" loading="lazy"></button><h4>Booking sites in many styles</h4><p>Each business picks a style, Classic, Pnina, Atelier and more, with a live phone and desktop preview.</p></li>
+        <li data-r style="--d:.06s"><button type="button" data-lb="../assets/fenncie/app-site-styles.webp"><img src="../assets/fenncie/app-site-styles.webp" alt="The owner app: choosing the site style with a live preview" width="900" height="1827" loading="lazy"></button><h4>An app with notifications</h4><p>The owner app installs like a native app and sends push notifications for new requests and changes.</p></li>
+        <li data-r style="--d:.12s"><button type="button" data-lb="../assets/fenncie/app-integrations.webp"><img src="../assets/fenncie/app-integrations.webp" alt="The integrations screen: Google Calendar connected and synced today" width="900" height="1827" loading="lazy"></button><h4>Google and Apple Calendar</h4><p>Appointments appear in Google Calendar, personal events block hours on the site, and an Apple feed covers the iPhone.</p></li>
+        <li data-r style="--d:.18s"><button type="button" data-lb="../assets/fenncie/app-today.webp"><img src="../assets/fenncie/app-today.webp" alt="The owner app today view with call and WhatsApp reminder buttons on the next appointment, client names and income blurred" width="900" height="1829" loading="lazy"></button><h4>Automatic WhatsApp</h4><p>Confirmations, reminders and waitlist offers go out automatically, in the owner's own words.</p></li>
+      </ul>
     </section>
 
     <section class="ch" id="different">
@@ -592,13 +606,12 @@ details.tbl td:last-child,details.tbl th:last-child{text-align:right}
       <figure class="clip" data-r style="--d:.16s"><div class="vid"><video src="../assets/fenncie/clip-buffer.mp4" poster="../assets/fenncie/clip-buffer.jpg" muted loop playsinline preload="none" aria-label="Clip: setting a 15 minute buffer after a treatment"></video><button type="button" aria-label="Play"><svg class="pa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div><figcaption><b>Buffers, set once</b><span>Kept free in the calendar automatically.</span></figcaption></figure>
     </div>
     <div class="shots">
-      <figure class="shot w" data-r><button type="button" data-lb="../assets/fenncie/dashboard.webp"><img src="../assets/fenncie/dashboard.webp" alt="Owner dashboard on desktop with today's appointments, requests waiting for approval, debts and credits" width="1440" height="836" loading="lazy" style="--ar:1440/836"></button><figcaption>Owner dashboard, desktop</figcaption></figure>
-      <figure class="shot w" data-r style="--d:.06s"><button type="button" data-lb="../assets/fenncie/client-site.webp"><img src="../assets/fenncie/client-site.webp" alt="A sample clinic's booking site on desktop" width="1440" height="900" loading="lazy" style="--ar:1440/836"></button><figcaption>A business site</figcaption></figure>
-      <figure class="shot n" data-r><button type="button" data-lb="../assets/fenncie/booking-phone.webp"><img src="../assets/fenncie/booking-phone.webp" alt="Booking on a phone: the earliest free slot and a grid of free times" width="780" height="1688" loading="lazy" style="--ar:9/16"></button><figcaption>Picking a free time</figcaption></figure>
+      <figure class="shot f" data-r><button type="button" data-lb="../assets/fenncie/dashboard.webp"><img src="../assets/fenncie/dashboard.webp" alt="Owner dashboard on desktop with today's appointments, requests waiting for approval, debts and credits" width="1440" height="836" loading="lazy" style="--ar:1440/836"></button><figcaption>Owner dashboard, desktop</figcaption></figure>
+      <figure class="shot n" data-r><button type="button" data-lb="../assets/fenncie/site-yoga-prices.webp"><img src="../assets/fenncie/site-yoga-prices.webp" alt="Services and prices on a business site" width="900" height="1710" loading="lazy" style="--ar:9/16"></button><figcaption>Services and prices</figcaption></figure>
       <figure class="shot n" data-r style="--d:.06s"><button type="button" data-lb="../assets/fenncie/admin-menu-phone.webp"><img src="../assets/fenncie/admin-menu-phone.webp" alt="The owner app menu on a phone" width="780" height="1500" loading="lazy" style="--ar:9/16"></button><figcaption>Owner app menu</figcaption></figure>
       <figure class="shot n" data-r style="--d:.12s"><button type="button" data-lb="../assets/fenncie/site-clips.webp"><img src="../assets/fenncie/site-clips.webp" alt="The fenncie.app clips section on a phone" width="900" height="1829" loading="lazy" style="--ar:9/16"></button><figcaption>fenncie.app on a phone</figcaption></figure>
     </div>
-    <p class="mono" style="color:var(--fx-muted);margin-top:30px">Sample data, except the owner app screenshot from my own tutoring business, with client names and income blurred.</p>
+    <p class="mono" style="color:var(--fx-muted);margin-top:30px">The clips and the dashboard use sample data. The owner app screens are from my own tutoring business, with client names, income and my email blurred. The business site example has its owner's photo and name blurred.</p>
     <div class="end">
     <h2 data-r>Want the <em>deeper version?</em></h2>
     <div class="end-grid">
