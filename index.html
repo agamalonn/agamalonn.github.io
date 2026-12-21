@@ -308,6 +308,11 @@ ul,ol{list-style:none}
 .note{display:inline-flex;align-items:center;gap:9px;color:var(--muted)}
 .note::before{content:'';width:7px;height:7px;border-radius:50%;border:1px solid currentColor}
 .tone-slate{--tone:#C3CBD2}
+.tone-rose{--tone:#EBD3DA}
+.lm-vis .win img{display:block;width:100%;height:auto}
+.lm-vphone{position:absolute;right:5%;bottom:-6%;width:21%;border-radius:1.9em;padding:.42em;background:#fff;box-shadow:0 0 0 1px rgba(42,26,32,.08),0 40px 70px -30px rgba(120,40,72,.55);transform:rotate(4deg);font-size:clamp(8px,.9vw,12px);transition:transform .8s var(--ease)}
+.lm-vphone img{border-radius:1.5em;display:block;width:100%;height:auto}
+.lm-vis:hover .lm-vphone{transform:rotate(2deg) translateY(-8px)}
 .tone-navy{--tone:#1D2733}
 .tone-navy::before{background:radial-gradient(80% 70% at 85% 0%,rgba(232,160,76,.18),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(0,0,0,.3),transparent 70%)}
 
@@ -402,18 +407,18 @@ ul,ol{list-style:none}
 .js .visual.in .rd-arc{stroke-dashoffset:7.5}
 
 /* Fenncie flagship */
-.fx{--fx-bg:#1D1216;--fx-ink:#F3E8E5;--fx-muted:#B59EA3;--fx-line:rgba(243,232,229,.12);--fx-rose:#E6B3C0;--fx-copper:#D59A6E;background:var(--fx-bg);color:var(--fx-ink);position:relative;overflow:hidden;isolation:isolate;padding:clamp(100px,12vw,170px) 0 clamp(90px,11vw,150px)}
-.fx::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 82% 8%,rgba(160,62,98,.32),transparent 70%),radial-gradient(50% 40% at 8% 42%,rgba(213,154,110,.13),transparent 70%),radial-gradient(70% 50% at 50% 100%,rgba(120,40,72,.28),transparent 70%)}
-.fx ::selection{background:var(--fx-rose);color:var(--fx-bg)}
+.fx{--fx-bg:#FBF3F1;--fx-ink:#2A1A20;--fx-muted:#7A5D66;--fx-line:rgba(42,26,32,.12);--fx-rose:#B0466A;--fx-copper:#A0623A;background:var(--fx-bg);color:var(--fx-ink);position:relative;overflow:hidden;isolation:isolate;padding:clamp(100px,12vw,170px) 0 clamp(90px,11vw,150px)}
+.fx::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 85% 5%,rgba(236,170,192,.42),transparent 70%),radial-gradient(45% 40% at 6% 40%,rgba(240,200,170,.38),transparent 70%),radial-gradient(70% 50% at 50% 100%,rgba(242,206,216,.5),transparent 70%)}
+.fx ::selection{background:var(--fx-rose);color:#fff}
 .fx .sec-num{color:var(--fx-muted)}
 .fx .sec-num::after{background:var(--fx-line)}
 .fx-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(40px,6vw,100px);align-items:end}
 .fx-brand{display:flex;align-items:center;gap:16px;margin-bottom:26px}
-.fx-brand img{width:54px;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.fx-brand img{width:54px;height:auto;filter:drop-shadow(0 10px 18px rgba(120,40,72,.22))}
 .fx-brand span{font-family:var(--serif);font-size:22px;letter-spacing:.42em;color:var(--fx-copper)}
 .fx h2{font-family:var(--serif);font-weight:400;font-size:clamp(58px,8.6vw,136px);line-height:.9;letter-spacing:-.035em;color:var(--fx-ink)}
 .fx h2 em{font-style:italic;color:var(--fx-rose)}
-.fx-lede{font-size:clamp(17.5px,1.42vw,20px);line-height:1.6;color:#D9C8C6;max-width:34em;margin-top:28px}
+.fx-lede{font-size:clamp(17.5px,1.42vw,20px);line-height:1.6;color:#57414A;max-width:34em;margin-top:28px}
 .fx-lede strong{color:var(--fx-ink);font-weight:500}
 .fx-meta{border-top:1px solid var(--fx-line)}
 .fx-meta div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--fx-line);align-items:baseline}
@@ -422,7 +427,7 @@ ul,ol{list-style:none}
 .fx-live{display:inline-flex;align-items:center;gap:8px}
 .fx-live::before{content:'';width:7px;height:7px;border-radius:50%;background:#7FC79A;box-shadow:0 0 0 4px rgba(127,199,154,.16)}
 .fx-cta{display:flex;align-items:center;gap:26px;margin-top:30px;flex-wrap:wrap}
-.fx .btn{background:var(--fx-ink);color:var(--fx-bg)}
+.fx .btn{background:var(--fx-ink);color:#fff}
 .fx .btn::before{background:var(--fx-rose)}
 .fx .link{color:var(--fx-ink)}
 .fx .link:hover{color:var(--fx-rose)}
@@ -432,7 +437,7 @@ ul,ol{list-style:none}
 .fx-ph.mid{width:clamp(240px,25vw,340px);z-index:2}
 .fx-ph.l{margin-top:70px}
 .fx-ph.r{margin-top:110px}
-.fx-dev{display:block;border-radius:2.9em;padding:.62em;background:linear-gradient(160deg,#3A2A2F,#0E0A0C 40%,#2A1E22);box-shadow:0 0 0 1px rgba(255,255,255,.09),0 50px 90px -40px rgba(0,0,0,.85),0 0 90px -30px rgba(230,179,192,.22);font-size:clamp(11px,1.05vw,14px);transition:transform .9s var(--ease)}
+.fx-dev{display:block;border-radius:2.9em;padding:.62em;background:linear-gradient(160deg,#FFFFFF,#F1E4E3 45%,#FFFFFF);box-shadow:0 0 0 1px rgba(42,26,32,.08),0 50px 90px -40px rgba(120,40,72,.45),0 20px 40px -24px rgba(42,26,32,.25);font-size:clamp(11px,1.05vw,14px);transition:transform .9s var(--ease)}
 .fx-ph.l .fx-dev{transform:rotate(-5deg)}
 .fx-ph.r .fx-dev{transform:rotate(5deg)}
 .fx-ph:hover .fx-dev{transform:translateY(-8px) rotate(0)}
@@ -442,7 +447,7 @@ ul,ol{list-style:none}
 .js .fx-stage.in .fx-ph{opacity:1;translate:0 0}
 .js .fx-stage.in .fx-ph.l{transition-delay:.15s}
 .js .fx-stage.in .fx-ph.r{transition-delay:.3s}
-.fx-chip{position:absolute;z-index:3;background:rgba(253,248,246,.96);color:#2A1A20;border-radius:14px;padding:12px 15px;width:192px;font-size:13px;line-height:1.38;box-shadow:0 30px 60px -28px rgba(0,0,0,.75)}
+.fx-chip{position:absolute;z-index:3;background:rgba(253,248,246,.96);color:#2A1A20;border-radius:14px;padding:12px 15px;width:192px;font-size:13px;line-height:1.38;box-shadow:0 0 0 1px rgba(42,26,32,.06),0 30px 60px -28px rgba(120,40,72,.45)}
 .fx-chip small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#9A4F67;margin-bottom:4px}
 .fx-chip b{font-weight:600}
 .fx-chip.c1{left:max(0px,calc(50% - clamp(420px,45vw,640px)));top:40%}
@@ -462,7 +467,7 @@ ul,ol{list-style:none}
 .fx-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:clamp(70px,9vw,120px)}
 .fx-story h3{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(26px,2.3vw,34px);line-height:1.1;color:var(--fx-ink);margin:12px 0 14px}
 .fx-story .mono{color:var(--fx-copper)}
-.fx-story p{font-size:15.5px;line-height:1.65;color:#D3C2C0}
+.fx-story p{font-size:15.5px;line-height:1.65;color:#57414A}
 
 .fx-sub{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin:clamp(90px,11vw,150px) 0 34px}
 .fx-sub h3{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.4vw,62px);line-height:1;letter-spacing:-.02em;color:var(--fx-ink)}
@@ -474,12 +479,12 @@ ul,ol{list-style:none}
 .fx-eng li:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--fx-line)}
 .fx-eng .mono{color:var(--fx-muted)}
 .fx-eng h4{font-family:var(--sans);font-weight:500;font-size:18px;letter-spacing:-.01em;color:var(--fx-ink);margin:14px 0 8px}
-.fx-eng p{font-size:14.5px;line-height:1.6;color:#C9B7B6}
-.fx-eng code{font-family:var(--mono);font-size:12.5px;color:var(--fx-rose);background:rgba(230,179,192,.09);padding:.08em .4em;border-radius:4px}
+.fx-eng p{font-size:14.5px;line-height:1.6;color:#57414A}
+.fx-eng code{font-family:var(--mono);font-size:12.5px;color:var(--fx-rose);background:#F6DFE6;padding:.08em .4em;border-radius:4px}
 
 .fx-clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px)}
 .fx-clip{margin:0}
-.fx-vid{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#2B1A20;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -40px rgba(0,0,0,.8)}
+.fx-vid{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#F2E3E3;box-shadow:0 0 0 1px rgba(42,26,32,.08),0 40px 80px -40px rgba(120,40,72,.45)}
 .fx-vid video{width:100%;height:100%;object-fit:cover;display:block}
 .fx-vid button{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:rgba(20,12,15,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.14);transition:background .3s}
 .fx-vid button:hover{background:rgba(20,12,15,.85)}
@@ -496,19 +501,30 @@ ul,ol{list-style:none}
 .fx-gal::-webkit-scrollbar{display:none}
 .fx-gal.drag{cursor:grabbing;scroll-snap-type:none}
 .fx-shot{flex:none;scroll-snap-align:start;margin:0}
-.fx-shot button{display:block;border-radius:14px;overflow:hidden;background:#F5EDEC;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -36px rgba(0,0,0,.8);cursor:zoom-in;transition:transform .7s var(--ease)}
+.fx-shot button{display:block;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(42,26,32,.08),0 30px 60px -36px rgba(120,40,72,.5);cursor:zoom-in;transition:transform .7s var(--ease)}
 .fx-shot button:hover{transform:translateY(-6px)}
 .fx-shot img{height:clamp(300px,34vw,440px);width:auto;max-width:none;pointer-events:none;-webkit-user-drag:none}
 .fx-shot figcaption{display:flex;gap:10px;margin-top:14px;font-size:14px;color:var(--fx-muted)}
 .fx-shot figcaption b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;color:var(--fx-copper);padding-top:2px}
 .fx-nav{display:flex;gap:8px}
 .fx-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--fx-line);color:var(--fx-ink);display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
-.fx-nav button:hover{background:var(--fx-ink);color:var(--fx-bg);border-color:var(--fx-ink)}
+.fx-nav button:hover{background:var(--fx-ink);color:#fff;border-color:var(--fx-ink)}
 .fx-nav svg{width:16px;height:16px}
 .fx-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(60px,7vw,90px);padding-top:30px;border-top:1px solid var(--fx-line);align-items:center}
 .fx-stack .mono{color:var(--fx-muted);margin-right:12px}
-.fx-stack span:not(.mono){font-size:13.5px;padding:7px 14px;border-radius:99px;border:1px solid var(--fx-line);color:#E2D3D1}
+.fx-stack span:not(.mono){font-size:13.5px;padding:7px 14px;border-radius:99px;border:1px solid var(--fx-line);color:var(--fx-ink);background:rgba(255,255,255,.6)}
 .fx-note{margin-top:22px;font-size:13px;color:var(--fx-muted)}
+.fx-more{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k a" "t a" "l a";gap:12px 30px;align-items:center;margin-top:clamp(50px,6vw,80px);padding:clamp(26px,3.4vw,44px);border-radius:18px;background:#fff;border:1px solid var(--fx-line);box-shadow:0 30px 60px -44px rgba(120,40,72,.5);transition:transform .7s var(--ease),box-shadow .7s var(--ease),border-color .4s}
+.fx-more:hover{transform:translateY(-4px);box-shadow:0 40px 70px -40px rgba(120,40,72,.55);border-color:rgba(176,70,106,.35)}
+.fx-more .mono{grid-area:k;color:var(--fx-rose)}
+.fx-more-t{grid-area:t;font-family:var(--serif);font-size:clamp(32px,3.6vw,54px);line-height:1;letter-spacing:-.02em;color:var(--fx-ink)}
+.fx-more-t em{font-style:italic;color:var(--fx-rose)}
+.fx-more-l{grid-area:l;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.fx-more-l span{font-size:13.5px;padding:6px 13px;border-radius:99px;background:#F8E9EC;color:#6E3A4C}
+.fx-more-a{grid-area:a;width:64px;height:64px;border-radius:50%;background:var(--fx-ink);color:#fff;display:grid;place-items:center;transition:background .4s,transform .7s var(--ease)}
+.fx-more:hover .fx-more-a{background:var(--fx-rose);transform:translateX(4px)}
+.fx-more-a svg{width:22px;height:22px}
+@media (max-width:700px){.fx-more{grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "t" "l" "a"}.fx-more-a{width:52px;height:52px}}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:rgba(14,9,11,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
@@ -522,7 +538,7 @@ ul,ol{list-style:none}
 
 /* hero "now building" pill */
 .now{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:7px 16px 7px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:14px;transition:border-color .4s,transform .6s var(--ease),box-shadow .6s var(--ease)}
-.now img{width:26px;height:26px;border-radius:50%;background:#2A1A20;object-fit:contain;padding:3px}
+.now img{width:26px;height:26px;border-radius:50%;background:#F6E2E6;object-fit:contain;padding:3px}
 .now b{font-weight:500}
 .now svg{width:14px;height:14px;transition:transform .5s var(--ease)}
 .now:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(26,23,20,.45)}
@@ -795,8 +811,8 @@ ul,ol{list-style:none}
           <div><dt>Status</dt><dd><span class="fx-live">Live at fenncie.app</span></dd></div>
         </dl>
         <div class="fx-cta">
-          <a class="btn" data-mag href="https://fenncie.app" target="_blank" rel="noopener"><span>Visit fenncie.app</span><svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="link" href="#fx-inside">How it's built <svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="btn" data-mag href="fenncie/"><span>Read the full case study</span><svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link" href="https://fenncie.app" target="_blank" rel="noopener">Visit fenncie.app <svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </div>
     </div>
@@ -811,9 +827,9 @@ ul,ol{list-style:none}
     </div>
 
     <div class="fx-stats" data-r>
-      <div><b>400<i>+</i></b><span>commits from the first sketch to a live product</span></div>
-      <div><b>110<i>+</i></b><span>SQL migrations behind the data model, rebuilt in every test run</span></div>
-      <div><b>4</b><span>surfaces: marketing site, business sites, owner app, platform admin</span></div>
+      <div><b>114</b><span>SQL migrations behind the data model, rebuilt in every test run</span></div>
+      <div><b>4,500<i>+</i></b><span>automated tests: unit, database and end to end</span></div>
+      <div><b>86</b><span>merged pull requests, each one through CI</span></div>
       <div><b>RTL</b><span>Hebrew first, on phones and desktop alike</span></div>
     </div>
 
@@ -863,20 +879,49 @@ ul,ol{list-style:none}
 
     <div class="fx-stack" data-r><span class="mono">Built with</span><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL and RLS</span><span>Tailwind CSS 4</span><span>Vercel</span><span>WhatsApp API</span><span>Vitest</span><span>Playwright</span></div>
     <p class="fx-note" data-r>The clips and most screens use sample data. The owner app screenshot is from my own tutoring business, with client names and income blurred.</p>
+    <a class="fx-more" href="fenncie/" data-r data-cursor="Read">
+      <span class="mono">The full case study</span>
+      <span class="fx-more-t">What I built, <em>what broke</em> and what's next.</span>
+      <span class="fx-more-l"><span>114 migrations, week by week</span><span>9 incidents and their fixes</span><span>The roadmap</span></span>
+      <span class="fx-more-a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
   </div>
 </section>
 
 <section class="sec" id="work">
   <div class="wrap">
     <div class="sec-head">
-      <div data-r><span class="sec-num mono">02</span><h2>Selected <em>work</em><sup>(05)</sup></h2></div>
-      <p data-r style="--d:.1s">Five more recent projects, each taken from the first idea to working software. Smaller tools, coursework and experiments are listed further down.</p>
+      <div data-r><span class="sec-num mono">02</span><h2>Selected <em>work</em><sup>(06)</sup></h2></div>
+      <p data-r style="--d:.1s">Six more recent projects, each taken from the first idea to working software. Smaller tools, coursework and experiments are listed further down.</p>
     </div>
 
     <div class="feats">
       <article class="feat">
         <div class="feat-text">
-          <div class="feat-meta mono" data-r><b>01</b><span>2026</span><span>Machine learning, AI</span></div>
+          <div class="feat-meta mono" data-r><b>01</b><span>2026</span><span>Web app, AI tutor</span></div>
+          <h3 data-r>Lemma</h3>
+          <p class="one" data-r>A personal study library with an AI tutor in the margin.</p>
+          <p class="desc" data-r>A home for my degree's course summaries: a book-like PDF and Markdown reader with math and a live table of contents, an iPad handwriting notebook, exam and assignment boards, and a learning mode where I ask about any line and get a step by step explanation from Claude. Fully static, no servers and zero monthly cost, with Git as the database.</p>
+          <dl class="specs" data-r>
+            <div><dt>Built with</dt><dd>React 19, TypeScript, Vite, Tailwind CSS 4, PDF.js, KaTeX, perfect-freehand</dd></div>
+            <div><dt>Inside</dt><dd>Every change is one atomic Git commit, Claude streamed straight from the browser, a CSP with two allowed hosts, LyX to PDF in GitHub Actions</dd></div>
+            <div><dt>Quality</dt><dd>About 230 Playwright tests in 9 suites, on desktop, iPad and iPhone</dd></div>
+          </dl>
+          <div class="feat-links" data-r><a class="link" href="lemma/">Read the case study <svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="note mono">Private app, screenshots only</span></div>
+        </div>
+        <a class="visual tone-rose lm-vis" href="lemma/" data-r data-cursor="Read" aria-label="Lemma case study">
+          <div class="win-par" data-speed="0.05">
+            <div class="win">
+              <div class="win-bar"><i></i><i></i><i></i><span>Lemma</span></div>
+              <img src="assets/lemma/learning-mode.webp" alt="Lemma learning mode: a question pinned to a line in a Hebrew lecture on SVD, with Claude's step by step answer in the side panel" width="1600" height="1000" loading="lazy">
+            </div>
+          </div>
+          <div class="lm-vphone"><img src="assets/lemma/phone-home.webp" alt="" width="700" height="1174" loading="lazy"></div>
+        </a>
+      </article>
+      <article class="feat">
+        <div class="feat-text">
+          <div class="feat-meta mono" data-r><b>02</b><span>2026</span><span>Machine learning, AI</span></div>
           <h3 data-r>ExamDNA</h3>
           <p class="one" data-r>Reads a university exam question and maps its DNA.</p>
           <p class="desc" data-r>Paste a question from the Logic course and ExamDNA returns a structured analysis: the topic, the skill the question really tests, its question family, the kind of answer it asks for and a difficulty score, each with a confidence level. A language model proposes the classification, then a strict pipeline checks it against a course vocabulary of 64 topics, 36 skills and 22 question families, repairs only what is safe to repair, and sends uncertain results to human review. Every prompt change is scored against a hand labeled gold set, so progress is measured instead of guessed.</p>
@@ -924,7 +969,7 @@ ul,ol{list-style:none}
 
       <article class="feat">
         <div class="feat-text">
-          <div class="feat-meta mono" data-r><b>02</b><span>2026</span><span>Startup, in stealth</span></div>
+          <div class="feat-meta mono" data-r><b>03</b><span>2026</span><span>Startup, in stealth</span></div>
           <h3 data-r>Stealth startup</h3>
           <p class="one" data-r>The idea stays quiet for now. The engineering doesn't have to.</p>
           <p class="desc" data-r>A product I'm building toward a startup, so I'm keeping the concept to myself until launch. What I can share is how it's built: a two sided app in Hebrew, taken end to end from the database to payments. Users are ranked for each other by an AI match score that runs on the server, with my own scoring algorithm as a fallback when the model is unavailable. Professional users go through a verification flow, and there are chats, alerts, paid plans and an admin panel. The latest version is hardened for a pilot with real users: row level security on every table, strict security headers and no demo data.</p>
@@ -967,7 +1012,7 @@ ul,ol{list-style:none}
 
       <article class="feat">
         <div class="feat-text">
-          <div class="feat-meta mono" data-r><b>03</b><span>2026</span><span>Web app, AI</span></div>
+          <div class="feat-meta mono" data-r><b>04</b><span>2026</span><span>Web app, AI</span></div>
           <h3 data-r>StudyOS</h3>
           <p class="one" data-r>A calm study command center for exam season.</p>
           <p class="desc" data-r>Courses, PDFs, notes, tasks, practice exams and weak points all live in one place. The dashboard looks at your nearest exam and at what you still don't understand, and tells you what to study next. Any topic you mark as unclear gets an <em>Explain it to me</em> button that asks Claude for a simple explanation, in Hebrew or in English.</p>
@@ -1013,7 +1058,7 @@ ul,ol{list-style:none}
 
       <article class="feat">
         <div class="feat-text">
-          <div class="feat-meta mono" data-r><b>04</b><span>2026</span><span>AI product</span></div>
+          <div class="feat-meta mono" data-r><b>05</b><span>2026</span><span>AI product</span></div>
           <h3 data-r>AlgoMentor AI</h3>
           <p class="one" data-r>A coding interview coach that won't just hand you the answer.</p>
           <p class="desc" data-r>You pick one of ten original algorithm problems and an AI interviewer asks for your approach before you write a single line. It pushes back with follow up questions, gives hints one step at a time (each hint costs points, like in a real interview), and ends with a scorecard on correctness, complexity and communication, plus the problem you should try next.</p>
@@ -1062,7 +1107,7 @@ ul,ol{list-style:none}
 
       <article class="feat">
         <div class="feat-text">
-          <div class="feat-meta mono" data-r><b>05</b><span>2026</span><span>Full stack platform</span></div>
+          <div class="feat-meta mono" data-r><b>06</b><span>2026</span><span>Full stack platform</span></div>
           <h3 data-r>SkillProof</h3>
           <p class="one" data-r>Proof of skill that an employer can actually open and read.</p>
           <p class="desc" data-r>Junior developers pick realistic GitHub missions, like repairing a slow dashboard or hardening a login form, and submit a pull request as proof. Every mission comes with a branch, deliverables and acceptance criteria, and every submission is tracked in a portfolio style workspace. The accounts are real too: hashed passwords and HttpOnly cookie sessions.</p>
