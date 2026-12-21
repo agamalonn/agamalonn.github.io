@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agamalonn.github.io/sitemap.xml
