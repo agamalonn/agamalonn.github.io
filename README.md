@@ -8,7 +8,7 @@ Live at [agamalonn.github.io](https://agamalonn.github.io/)
 
 **[Fenncie](https://fenncie.app)** (co-founder, product and engineering): a Hebrew first, multi tenant platform for appointment businesses. Each business gets its own booking site, and the owner gets one app for the calendar, clients, payments and WhatsApp reminders. Built with Next.js 16, React 19, TypeScript, Supabase (PostgreSQL with row level security), Tailwind CSS 4 and Vercel. Highlights: database level protection against double booking, an append only money ledger, an availability engine, an outbox for WhatsApp automations and an installable PWA.
 
-Screens and clips live in `assets/fenncie`. They use sample data, except the owner app screenshot, which comes from a real tutoring business with client names blurred.
+Screens and clips live in `assets/fenncie`. They use sample data, except the owner app screenshot, which comes from a real tutoring business with client names and income blurred.
 
 ## Featured work
 
