@@ -629,6 +629,20 @@ ul,ol{list-style:none}
 .now:hover svg{transform:translateX(3px)}
 
 /* more projects */
+.eng{margin-top:clamp(120px,15vw,200px)}
+.eng .more-head h3 em{font-style:italic;color:var(--wine)}
+.eng .more-head p{max-width:30em;font-size:16px}
+.eng-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.eng-g a{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:24px 24px 28px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.eng-g a::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 70% at 100% 0,rgba(238,176,198,.55),transparent 70%),radial-gradient(80% 60% at 0 100%,rgba(244,206,166,.5),transparent 70%);opacity:.35;transition:opacity .6s}
+.eng-g a:hover::before{opacity:1}
+.eng-g .mono{color:var(--ink-2);font-size:10.5px}
+.eng-g b{font-family:var(--serif);font-weight:400;font-size:clamp(48px,4.7vw,72px);line-height:1;letter-spacing:-.03em;color:var(--ink);margin:clamp(24px,3.4vw,52px) 0 16px;white-space:nowrap}
+.eng-g b i{color:var(--wine)}
+.eng-g h4{font-weight:500;font-size:17px;line-height:1.32;color:var(--ink)}
+.eng-g p{font-size:14.5px;line-height:1.55;margin-top:8px}
+@media (max-width:1100px){.eng-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.eng-g{grid-template-columns:minmax(0,1fr)}.eng-g b{margin:18px 0 10px}}
 .more{margin-top:clamp(120px,15vw,200px)}
 .more-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
 .more-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.4vw,62px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
@@ -818,7 +832,7 @@ ul,ol{list-style:none}
   <div class="wrap hdr-in">
     <a href="#top" class="logo" aria-label="Agam Alon, back to top">Agam Alon<i>.</i></a>
     <nav class="nav" aria-label="Main">
-      <a href="#fenncie">Fenncie</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      <a href="#fenncie">Fenncie</a><a href="#work">Work</a><a href="#engineering">Engineering</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </nav>
     <div class="status"><span class="dot"></span><span>Open to work</span><span class="sep tz">/</span><span class="tz">Tel Aviv <span data-time>00:00</span></span></div>
     <button class="menu-btn" aria-expanded="false" aria-controls="mm">Menu</button>
@@ -828,7 +842,7 @@ ul,ol{list-style:none}
 <div class="mm" id="mm">
   <div class="mm-top"><span class="logo">Agam Alon<i>.</i></span><button class="mm-close">Close</button></div>
   <nav aria-label="Mobile">
-    <a href="#fenncie">Fenncie</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact"><i>Contact</i></a>
+    <a href="#fenncie">Fenncie</a><a href="#work">Work</a><a href="#engineering">Engineering</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact"><i>Contact</i></a>
   </nav>
   <div class="mm-foot"><span class="mono">agamalon@mail.tau.ac.il</span><span class="mono">Tel Aviv <span data-time>00:00</span></span></div>
 </div>
@@ -1241,6 +1255,20 @@ ul,ol{list-style:none}
       </article>
     </div>
 
+    <div class="eng" id="engineering">
+      <div class="more-head">
+        <h3 data-r>When things <em>go wrong</em></h3>
+        <p data-r>Four engineering stories: the problem, how I reproduced it, the root cause, the options, the decision and the test results.</p>
+      </div>
+      <div class="eng-g">
+        <a href="engineering/#double-booking" data-r style="--d:0.00s"><span class="mono">Concurrency</span><b>10 <i>→</i> 1</b><h4>Preventing double bookings under concurrent requests</h4><p>A row lock, an exclusion constraint and a key that survives a refresh. With a live simulation.</p></a>
+        <a href="engineering/#query" data-r style="--d:0.06s"><span class="mono">Databases</span><b>98<i>%</i></b><h4>Optimizing a PostgreSQL query</h4><p>From 4,349 ms to 70 ms, after finding out what the planner had guessed wrong.</p></a>
+        <a href="engineering/#hebrew" data-r style="--d:0.12s"><span class="mono">Machine learning</span><b>73.6<i>%</i></b><h4>Hebrew intent classification with fine tuned Transformers</h4><p>Up from 64.9% on a blind exam, and why I still didn't ship it.</p></a>
+        <a href="engineering/#break-it" data-r style="--d:0.18s"><span class="mono">Reliability</span><b>92<i style="margin:0 .07em">/</i>92</b><h4>Breaking a system on purpose</h4><p>Lost answers, races between devices and a restore drill that found open permissions.</p></a>
+      </div>
+      <a class="link" href="engineering/" data-r>Read the engineering case studies <svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
     <div class="more" id="projects">
       <div class="more-head">
         <h3 data-r>More projects<sup>(09)</sup></h3>
@@ -1371,7 +1399,7 @@ ul,ol{list-style:none}
       <p data-r style="--d:.1s">Where my time goes, and the tools I reach for most.</p>
     </div>
     <ol class="tl">
-      <li data-r><span class="when">2026 to now</span><h3>Co-founder, Fenncie</h3><p>Building a multi tenant booking and business platform for appointment businesses, from the database and its security rules to the owner app. Live at <a class="ul" href="https://fenncie.app" target="_blank" rel="noopener">fenncie.app</a>.</p></li>
+      <li data-r><span class="when">2026 to now</span><h3>Co-founder, Fenncie</h3><p>Building a multi tenant booking and business platform for appointment businesses, from the database and its security rules to the owner app. I also led AI assisted root cause analysis and regression testing of its hardest failures: race conditions, duplicate records, partial transactions and lost server responses. Live at <a class="ul" href="https://fenncie.app" target="_blank" rel="noopener">fenncie.app</a>, with the stories in <a class="ul" href="engineering/">the engineering case studies</a>.</p></li>
       <li data-r><span class="when">Ongoing</span><h3>AI automation, freelance</h3><p>Designing and building AI powered automations for small businesses. It started with tools I made for my own work and grew into projects for clients.</p></li>
       <li data-r><span class="when">4+ years</span><h3>Private tutor</h3><p>Mathematics, physics and programming for high school and university students.</p></li>
       <li data-r><span class="when">In progress</span><h3>Tel Aviv University</h3><p>B.Sc. in Computer Science and Mathematics.</p></li>
@@ -1382,7 +1410,8 @@ ul,ol{list-style:none}
       <div data-r><dt>Languages</dt><dd><span>Python</span> <span>TypeScript</span> <span>JavaScript</span> <span>Java</span> <span>C</span> <span>SQL</span> <span>MIPS Assembly</span></dd></div>
       <div data-r><dt>Web</dt><dd><span>React</span> <span>Next.js</span> <span>Node.js</span> <span>Tailwind CSS</span> <span>Vite</span></dd></div>
       <div data-r><dt>Data</dt><dd><span>Supabase</span> <span>PostgreSQL</span> <span>Prisma</span> <span>SQLite</span> <span>NumPy</span> <span>Pandas</span></dd></div>
-      <div data-r><dt>AI and ML</dt><dd><span>Claude API</span> <span>OpenAI API</span> <span>Vercel AI SDK</span> <span>scikit&#8209;learn</span> <span>Matplotlib</span></dd></div>
+      <div data-r><dt>AI and ML</dt><dd><span>Claude API</span> <span>OpenAI API</span> <span>Vercel AI SDK</span> <span>PyTorch</span> <span>Hugging Face Transformers</span> <span>scikit&#8209;learn</span> <span>Matplotlib</span></dd></div>
+      <div data-r><dt>Reliability</dt><dd><span>Root cause analysis</span> <span>Fault injection</span> <span>Concurrency control</span> <span>Idempotency</span> <span>Regression testing</span> <span>Restore drills</span></dd></div>
       <div data-r><dt>Security</dt><dd><span>Nmap</span> <span>Chrome DevTools</span> <span>HTTP analysis</span> <span>Networking</span></dd></div>
       <div data-r><dt>Workflow</dt><dd><span>Git and GitHub</span> <span>Playwright</span> <span>Vitest</span> <span>Linux</span> <span>Vercel</span></dd></div>
     </dl>

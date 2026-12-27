@@ -241,7 +241,8 @@ details.tbl td:last-child,details.tbl th:last-child{text-align:right}
 .inc-b .les{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
 .inc-b .les .mono{color:var(--wine)}
 .inc-b .les p{color:var(--ink)}
-.inc-tools{display:flex;justify-content:flex-end;margin-top:14px}
+.inc-tools{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:18px}
+.inc-tools a{font-size:15px;font-weight:500;color:var(--wine);border-bottom:1px solid currentColor;padding-bottom:2px}
 .inc-tools button{font-size:13.5px;color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:2px}
 
 /* decisions */
@@ -560,7 +561,7 @@ details.tbl td:last-child,details.tbl th:last-child{text-align:right}
         <details><summary><span class="n">09</span><h4>Code ahead of its database</h4><span class="tag">Releases</span><span class="pm" aria-hidden="true"></span></summary>
           <div class="inc-b"><div><span class="mono">What happened</span><p>With two people shipping, migration numbers collided and one migration was released under a later number than it was written with.</p></div><div><span class="mono">Why</span><p>Branches reached production in a different order than they were started.</p></div><div><span class="mono">Fix</span><p>A release queue with migration numbering, and a health check that compares production to the code, with a short bridge that accepts both versions while a migration is applied.</p></div><div class="les"><span class="mono">Lesson</span><p>Release order is part of the design, not an afterthought.</p></div></div></details>
       </div>
-      <div class="inc-tools"><button type="button" id="inc-all">Open all</button></div>
+      <div class="inc-tools"><a href="../engineering/">Deeper: four engineering case studies</a><button type="button" id="inc-all">Open all</button></div>
     </section>
 
     <section class="ch" id="calls">

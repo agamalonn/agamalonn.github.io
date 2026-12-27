@@ -10,6 +10,10 @@ Live at [agamalonn.github.io](https://agamalonn.github.io/)
 
 Screens and clips live in `assets/fenncie`. They use sample data, except the owner app screenshot, which comes from a real tutoring business with client names and income blurred. The full case study is at [`/fenncie/`](https://agamalonn.github.io/fenncie/): the architecture, 114 database migrations week by week, what broke and the roadmap.
 
+## Engineering case studies
+
+[`/engineering/`](https://agamalonn.github.io/engineering/) tells four stories, each with the problem, the reproduction, the root cause, the options, the decision and the test results: preventing double bookings under concurrent requests (with a live simulation), a PostgreSQL call that takes 98% less time, Hebrew intent classification with fine tuned Transformers, and a reliability lab with fault injection and a restore drill. Every fix carries its real status: live, in release or research.
+
 ## Featured work
 
 - **[Lemma](https://agamalonn.github.io/lemma/)** (private): a personal study library with an AI tutor. A book-like PDF and Markdown reader, an iPad handwriting notebook, exam and assignment boards, and a learning mode that sends Claude a question with the surrounding pages. Fully static, Git as the database, zero monthly cost. Screenshots in `assets/lemma`.
@@ -36,7 +40,7 @@ Screens and clips live in `assets/fenncie`. They use sample data, except the own
 - Self hosted fonts (Instrument Serif, Geist, Geist Mono) in `assets/fonts`
 - Scroll reveals, a word by word statement, parallax, project previews on hover and animated product mockups, all respecting `prefers-reduced-motion`
 - A Fenncie section with real product screens, a draggable gallery with a lightbox, and clips that only play while on screen
-- Two case study pages, `fenncie/` and `lemma/`, with a sticky table of contents, an architecture diagram, an accessible migrations chart and expandable incident write ups
+- Three case study pages, `fenncie/`, `lemma/` and `engineering/`, with a sticky table of contents, an architecture diagram, an accessible migrations chart and expandable incident write ups
 - A share image (`assets/og.jpg`) with Fenncie, Person structured data, a sitemap, `robots.txt` and a matching `404.html`
 - No build step, hosted on GitHub Pages
 
