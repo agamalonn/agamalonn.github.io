@@ -10,7 +10,7 @@ Live at [agamalonn.github.io](https://agamalonn.github.io/)
 
 Screens and clips live in `assets/fenncie`. They use sample data, except the owner app screenshot, which comes from a real tutoring business with client names and income blurred. The full case study is at [`/fenncie/`](https://agamalonn.github.io/fenncie/): the architecture, 114 database migrations week by week, what broke and the roadmap.
 
-The About section also has three short Fenncie ads in Hebrew, in `assets/reels`. They play with sound on click and load only then.
+Right after the opening there are three short Fenncie ads in Hebrew, in `assets/reels`. They play with sound on click and load only then.
 
 ## Engineering case studies
 
