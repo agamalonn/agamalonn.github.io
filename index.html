@@ -702,6 +702,35 @@ ul,ol{list-style:none}
 .ps h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;line-height:1.1;color:var(--ink);margin:8px 0 10px}
 .ps p{font-size:15px}
 
+/* short films */
+.reels{margin-top:clamp(80px,10vw,140px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line-2)}
+.reels-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px clamp(40px,6vw,90px);align-items:end;margin-bottom:clamp(36px,4.5vw,60px)}
+.reels-h h3{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.8vw,70px);line-height:.98;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.reels-h h3 em{font-style:italic;color:var(--wine)}
+.reels-h p{font-size:16.5px;max-width:32em}
+.reels-h .mono{display:block;color:var(--muted);margin-top:14px}
+.reels-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px)}
+.reel{margin:0}
+.reel-v{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#F2E3E3;box-shadow:0 0 0 1px rgba(42,26,32,.08),0 40px 80px -40px rgba(120,40,72,.45);transition:transform .7s var(--ease)}
+.reel-v video{width:100%;height:100%;object-fit:cover;display:block}
+.reel-p{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:end center;padding:0 0 11%;cursor:pointer}
+.reel-p i{width:76px;height:76px;border-radius:50%;background:rgba(255,253,250,.92);color:var(--wine);display:grid;place-items:center;box-shadow:0 18px 40px -14px rgba(60,16,34,.55);transition:transform .5s var(--ease)}
+.reel-p svg{width:26px;height:26px;margin-left:4px}
+.reel-p span{position:absolute;left:16px;bottom:16px;padding:6px 11px;border-radius:20px;background:rgba(255,253,250,.92);color:var(--ink);font-family:var(--mono);font-size:11.5px;letter-spacing:.04em}
+.reel-p:focus-visible{outline:3px solid var(--wine);outline-offset:-6px;border-radius:22px}
+.reel-v.on .reel-p{display:none}
+.reel figcaption{margin-top:18px}
+.reel figcaption b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:27px;line-height:1.1;color:var(--ink)}
+.reel figcaption span{display:block;font-size:15px;line-height:1.55;margin-top:8px;max-width:27em}
+@media (hover:hover){.reel-v:not(.on):hover{transform:translateY(-6px)}.reel-p:hover i{transform:scale(1.08)}}
+@media (max-width:900px){
+  .reels-h{grid-template-columns:minmax(0,1fr)}
+  .reels-g{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(290px,74vw);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:6px var(--pad) 10px}
+  .reels-g::-webkit-scrollbar{display:none}
+  .reel{scroll-snap-align:start}
+  .reel-p{padding-bottom:8%}.reel-p i{width:58px;height:58px}.reel-p svg{width:21px;height:21px}
+}
+
 /* background */
 .tl{border-top:1px solid var(--line-2)}
 .tl li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.15fr);gap:28px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -1392,6 +1421,20 @@ ul,ol{list-style:none}
         </div>
       </aside>
     </div>
+    <div class="reels" id="reels">
+      <div class="reels-h">
+        <h3 data-r>Serious about code. <em>Not always serious.</em></h3>
+        <div data-r style="--d:.08s">
+          <p>I love mixing humor and creativity into what I make, and letting my own personality come through. Here are three short ads for Fenncie, about moments every small business owner knows a little too well.</p>
+          <span class="mono">In Hebrew, best with sound</span>
+        </div>
+      </div>
+      <div class="reels-g">
+        <figure class="reel" data-r><div class="reel-v"><video src="assets/reels/hire.mp4" poster="assets/reels/hire.webp" playsinline preload="none" aria-label="Animated ad: a business owner writes a job post and offers to pay in eyebrow treatments"></video><button class="reel-p" type="button" aria-label="Play Now hiring, 21 seconds, with sound"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></i><span aria-hidden="true">0:21</span></button></div><figcaption><b>Now hiring</b><span>She needs someone to run the calendar, chase payments and remember who owes what. Then a friend asks about the salary. She was thinking of paying in eyebrows.</span></figcaption></figure>
+        <figure class="reel" data-r style="--d:.08s"><div class="reel-v"><video src="assets/reels/who-paid.mp4" poster="assets/reels/who-paid.webp" playsinline preload="none" aria-label="Animated ad: a business owner awake at night tries to remember who paid her"></video><button class="reel-p" type="button" aria-label="Play Who paid?, 45 seconds, with sound"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></i><span aria-hidden="true">0:45</span></button></div><figcaption><b>Who paid?</b><span>At 23:52 she starts typing a polite payment reminder. At 00:31 she sends a heart instead, and gets one back. Still owed: ₪100.</span></figcaption></figure>
+        <figure class="reel" data-r style="--d:.16s"><div class="reel-v"><video src="assets/reels/cancelled.mp4" poster="assets/reels/cancelled.webp" playsinline preload="none" aria-label="Animated ad: a last minute cancellation and the search for someone to fill the hour"></video><button class="reel-p" type="button" aria-label="Play "No problem, love", 33 seconds, with sound"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></i><span aria-hidden="true">0:33</span></button></div><figcaption><b>"No problem, love"</b><span>A client cancels two hours before her appointment. "No problem" is what you type back. There is a problem.</span></figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1607,6 +1650,21 @@ ul,ol{list-style:none}
     }), { threshold: .45 });
     vids.forEach(b => vio.observe(b));
   }
+
+  /* short films: play with sound on click, one at a time, back to the poster at the end */
+  const reels = [...d.querySelectorAll('.reel-v')];
+  reels.forEach(box => {
+    const v = box.querySelector('video'), btn = box.querySelector('button');
+    btn.addEventListener('click', () => {
+      box.classList.add('on'); v.controls = true;
+      v.play().catch(() => {}); v.focus({ preventScroll: true });
+    });
+    v.addEventListener('play', () => reels.forEach(o => { if (o !== box) o.querySelector('video').pause(); }));
+    v.addEventListener('ended', () => {
+      if (d.fullscreenElement === v) d.exitFullscreen().catch(() => {});
+      v.controls = false; v.load(); box.classList.remove('on');
+    });
+  });
 
   /* Fenncie gallery: arrows, drag to scroll, lightbox */
   const gal = d.querySelector('.fx-gal');

@@ -10,6 +10,8 @@ Live at [agamalonn.github.io](https://agamalonn.github.io/)
 
 Screens and clips live in `assets/fenncie`. They use sample data, except the owner app screenshot, which comes from a real tutoring business with client names and income blurred. The full case study is at [`/fenncie/`](https://agamalonn.github.io/fenncie/): the architecture, 114 database migrations week by week, what broke and the roadmap.
 
+The About section also has three short Fenncie ads in Hebrew, in `assets/reels`. They play with sound on click and load only then.
+
 ## Engineering case studies
 
 [`/engineering/`](https://agamalonn.github.io/engineering/) tells four stories, each with the problem, the reproduction, the root cause, the options, the decision and the test results: preventing double bookings under concurrent requests (with a live simulation), a PostgreSQL call that takes 98% less time, Hebrew intent classification with fine tuned Transformers, and a reliability lab with fault injection and a restore drill. Every fix carries its real status: live, in release or research.
